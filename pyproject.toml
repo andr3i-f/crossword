@@ -1,0 +1,13 @@
+[project]
+name = "crossword"
+version = "0.0.1"
+
+[project.scripts]
+crossword = "crossword.cli:main"
+
+[dependency-groups]
+dev = [
+    "flake8",
+    "black",
+    "pytest"
+]
