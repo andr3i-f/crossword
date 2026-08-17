@@ -1,5 +1,8 @@
+import keyboard
+
 from types import SimpleNamespace
 from typing import List
+
 
 class Render:
     def __init__(self):
@@ -7,9 +10,9 @@ class Render:
 
     def render(self, plane: List[List[str | None]]):
         for x, r in enumerate(plane):
-            row : List[str] = []
+            row: List[str] = []
             for y, c in enumerate(r):
-                if c == None:
+                if c is None:
                     row.append(self.get_blocked_tile())
                 elif self.cursor_coords.x == x and self.cursor_coords.y == y:
                     row.append(self.get_current_tile(c))
@@ -32,11 +35,20 @@ class Render:
             return "<   >"
         return f"< {character} >"
 
-def handle_keyboard_events() -> None:
-    event = keyboard.read_event()
+    def handle_keyboard_events(self, e) -> None:
+        if e.event_type != keyboard.KEY_UP:
+            return
 
-    if event.event_type == keyboard.KEY_UP and event.name == "right":
-        pass
+        match (e.name):
+            case "left":
+                self.cursor_coords.y -= 1
+            case "down":
+                self.cursor_coords.x += 1
+            case "right":
+                self.cursor_coords.y += 1
+            case "up":
+                self.cursor_coords.x -= 1
+
 
 def loop(r: Render, plane: List[List[str | None]]) -> None:
     pass

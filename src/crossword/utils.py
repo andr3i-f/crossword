@@ -1,4 +1,3 @@
-
 from crossword.game import Game
 from crossword.render import Render
 

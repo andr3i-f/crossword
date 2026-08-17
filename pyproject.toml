@@ -1,6 +1,9 @@
 [project]
 name = "crossword"
 version = "0.0.1"
+dependencies = [
+    "keyboard"
+]
 
 [project.scripts]
 crossword = "crossword.cli:main"

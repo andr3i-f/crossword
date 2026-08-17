@@ -14,7 +14,7 @@ class Game:
         self.filename: str | None = None
         self.key: List[List[str | None]] | None = None
         self.plane: List[List[str | None]] | None = None
-        self.hints: dict[str: dict[int: str]] | None = None
+        self.hints: dict[str : dict[int:str]] | None = None
 
     def save(self) -> bool:
         pass
